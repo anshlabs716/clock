@@ -3,6 +3,8 @@
 **Clock** is a customizable, privacy‑first, open-source clock app inspired by AOSP Clock.  
 It combines modern design, powerful features, and transparency — giving you full control over your time.
 
+> **Fork notice:** this is a fork of [BlackyHawky/Clock](https://github.com/BlackyHawky/Clock) maintained by [Ansh Labs](https://github.com/anshlabs716), published as `com.anshlabs.clock`. The codebase is being migrated from Java to Kotlin while preserving all features.
+
 # 📑 Table of Contents
 
 - [Download](#-download)

@@ -6,11 +6,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.best.deskclock"
+        applicationId = "com.anshlabs.clock"
         minSdk = 23
         targetSdk = 37
-        versionCode = 2041
-        versionName = '2.41'
+        versionCode = 1
+        versionName = '1.0.0'
         ndk {
             abiFilters = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
         }
