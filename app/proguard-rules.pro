@@ -19,3 +19,19 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Keep all DeskClockFragment subclasses (instantiated by class name in FragmentTabPagerAdapter)
+-keep class com.anshlabs.clock.** extends com.anshlabs.clock.base.DeskClockFragment {
+    public protected *;
+}
+
+# Keep fragment classes by simple name
+-keep class com.anshlabs.clock.** {
+    <init>(...);
+    public protected *;
+}
+
+# Keep FragmentPagerAdapter methods
+-keepclassmembers class * extends androidx.viewpager.widget.PagerAdapter {
+    public *;
+}
