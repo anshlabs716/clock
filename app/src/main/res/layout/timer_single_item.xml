@@ -4,7 +4,7 @@
 -->
 
 <!-- This TimerItem includes the circle because ample space exists. -->
-<com.best.deskclock.timer.TimerItem
+<com.anshlabs.clock.timer.TimerItem
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -74,7 +74,7 @@
         app:barrierDirection="bottom"
         app:constraint_referenced_ids="timer_label,timer_indicator_state" />
 
-    <com.best.deskclock.uicomponents.CircleButtonsLayout
+    <com.anshlabs.clock.uicomponents.CircleButtonsLayout
         android:id="@+id/circle_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -97,7 +97,7 @@
             app:trackColor="?attr/colorPrimaryInverse"
             tools:progress="600" />
 
-        <com.best.deskclock.uicomponents.AutoSizingTextView
+        <com.anshlabs.clock.uicomponents.AutoSizingTextView
             android:id="@+id/timer_time_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -126,9 +126,9 @@
             app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.IconButton.Medium"
             tools:ignore="TouchTargetSizeCheck" />
 
-    </com.best.deskclock.uicomponents.CircleButtonsLayout>
+    </com.anshlabs.clock.uicomponents.CircleButtonsLayout>
 
-    <com.best.deskclock.uicomponents.AutoSizingTextView
+    <com.anshlabs.clock.uicomponents.AutoSizingTextView
         android:id="@+id/timer_end_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -224,4 +224,4 @@
         app:layout_goneMarginTop="10dp"
         tools:icon="@drawable/ic_fab_play" />
 
-</com.best.deskclock.timer.TimerItem>
+</com.anshlabs.clock.timer.TimerItem>

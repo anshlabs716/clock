@@ -44,7 +44,7 @@
             app:singleLineTitle="false"
             tools:isPreferenceVisible="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_alarm_analog_clock_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/analog_clock_size_title"
@@ -80,7 +80,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_slide_zone_height"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/slide_zone_height_title"
@@ -105,14 +105,14 @@
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_background_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/background_color_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_background_amoled_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/background_color_title"
@@ -120,7 +120,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_clock_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/clock_color_title"
@@ -128,14 +128,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_second_hand_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/second_hand_color_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_title_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/alarm_title_color"
@@ -143,7 +143,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_slide_zone_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/slide_zone_color_title"
@@ -151,14 +151,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_button_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/alarm_button_color"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_title_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_title_color"
@@ -166,14 +166,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_button_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_button_color"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_dismiss_title_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/dismiss_title_color"
@@ -181,14 +181,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_dismiss_button_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/dismiss_button_color"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_zone_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_zone_color_title"
@@ -196,7 +196,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_minus_button_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_minus_button_color_title"
@@ -204,7 +204,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_plus_button_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_plus_button_color_title"
@@ -212,7 +212,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_selector_text_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_selector_text_color_title"
@@ -220,7 +220,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_minus_symbol_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_minus_symbol_color_title"
@@ -228,7 +228,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_snooze_plus_symbol_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_plus_symbol_color_title"
@@ -243,7 +243,7 @@
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_alarm_digital_clock_font_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/clock_font_size"
@@ -253,7 +253,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_alarm_title_font_size_pref"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/alarm_title_font_size"
@@ -271,7 +271,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_alarm_shadow_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/shadow_color_title"
@@ -279,7 +279,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_alarm_shadow_offset"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/shadow_offset_title"
@@ -303,7 +303,7 @@
             app:singleLineTitle="false"
             tools:title="@string/background_image_title" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_alarm_blur_intensity"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/blur_intensity_title"
@@ -344,7 +344,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_ringtone_title_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/ringtone_title_color"

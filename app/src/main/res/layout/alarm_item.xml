@@ -69,7 +69,7 @@
 
     </LinearLayout>
 
-    <com.best.deskclock.uicomponents.AutoSizingTextTime
+    <com.anshlabs.clock.uicomponents.AutoSizingTextTime
         android:id="@+id/digital_clock"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

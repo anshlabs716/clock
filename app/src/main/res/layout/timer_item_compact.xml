@@ -5,7 +5,7 @@
     SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
 -->
 
-<com.best.deskclock.timer.TimerItemCompact xmlns:android="http://schemas.android.com/apk/res/android"
+<com.anshlabs.clock.timer.TimerItemCompact xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -79,7 +79,7 @@
         app:layout_constraintBottom_toTopOf="@+id/timer_end_time"
         app:layout_goneMarginTop="20dp">
 
-        <com.best.deskclock.uicomponents.AutoSizingTextView
+        <com.anshlabs.clock.uicomponents.AutoSizingTextView
             android:id="@+id/timer_time_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -191,7 +191,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <com.best.deskclock.uicomponents.AutoSizingTextView
+    <com.anshlabs.clock.uicomponents.AutoSizingTextView
         android:id="@+id/timer_end_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -234,4 +234,4 @@
         app:layout_goneMarginTop="16dp"
         tools:progress="650" />
 
-</com.best.deskclock.timer.TimerItemCompact>
+</com.anshlabs.clock.timer.TimerItemCompact>

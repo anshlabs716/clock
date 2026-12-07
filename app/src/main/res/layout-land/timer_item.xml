@@ -6,7 +6,7 @@
 -->
 
 <!-- This TimerItem excludes the circle because not enough space exists. -->
-<com.best.deskclock.timer.TimerItem xmlns:android="http://schemas.android.com/apk/res/android"
+<com.anshlabs.clock.timer.TimerItem xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
@@ -70,7 +70,7 @@
         app:barrierDirection="bottom"
         app:constraint_referenced_ids="timer_label,timer_indicator_state" />
 
-    <com.best.deskclock.uicomponents.AutoSizingTextView
+    <com.anshlabs.clock.uicomponents.AutoSizingTextView
         android:id="@+id/timer_end_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -102,7 +102,7 @@
         app:layout_constraintWidth_min="150dp"
         app:layout_goneMarginTop="12dp">
 
-        <com.best.deskclock.uicomponents.AutoSizingTextView
+        <com.anshlabs.clock.uicomponents.AutoSizingTextView
             android:id="@+id/timer_time_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -184,4 +184,4 @@
         app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.IconButton.Small"
         tools:icon="@drawable/ic_fab_play" />
 
-</com.best.deskclock.timer.TimerItem>
+</com.anshlabs.clock.timer.TimerItem>

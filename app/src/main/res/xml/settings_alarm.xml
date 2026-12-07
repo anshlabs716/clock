@@ -61,14 +61,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.AutoSilenceDurationPreference
+        <com.anshlabs.clock.settings.custompreference.AutoSilenceDurationPreference
             android:key="key_auto_silence_duration"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/auto_silence_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.AlarmSnoozeDurationPreference
+        <com.anshlabs.clock.settings.custompreference.AlarmSnoozeDurationPreference
             android:key="key_alarm_snooze_duration"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/snooze_duration_title"
@@ -85,7 +85,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.AlarmVolumePreference
+        <com.anshlabs.clock.settings.custompreference.AlarmVolumePreference
             android:key="key_volume_setting"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/alarm_volume_title"
@@ -93,7 +93,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.VolumeCrescendoDurationPreference
+        <com.anshlabs.clock.settings.custompreference.VolumeCrescendoDurationPreference
             android:key="key_alarm_volume_crescendo_duration"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/crescendo_duration_title"
@@ -133,7 +133,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_external_audio_device_volume"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/external_audio_device_volume_title"
@@ -160,14 +160,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.VibrationPatternPreference
+        <com.anshlabs.clock.settings.custompreference.VibrationPatternPreference
             android:key="key_vibration_pattern"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/vibration_pattern_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.VibrationStartDelayPreference
+        <com.anshlabs.clock.settings.custompreference.VibrationStartDelayPreference
             android:key="key_vibration_start_delay"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/vibration_start_delay_title"
@@ -240,7 +240,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_shake_intensity"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/shake_intensity_title"
@@ -257,7 +257,7 @@
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
 
-        <com.best.deskclock.settings.custompreference.AlarmMathHardnessLevelPreference
+        <com.anshlabs.clock.settings.custompreference.AlarmMathHardnessLevelPreference
             android:key="key_alarm_math_hardness_level"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/math_hardness_level_title"
@@ -390,7 +390,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.AlarmNotificationReminderPreference
+        <com.anshlabs.clock.settings.custompreference.AlarmNotificationReminderPreference
             android:key="key_alarm_notification_reminder"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/alarm_notification_reminder_title"

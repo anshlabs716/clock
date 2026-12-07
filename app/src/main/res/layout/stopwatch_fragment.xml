@@ -56,7 +56,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <com.best.deskclock.uicomponents.StopwatchCircleView
+        <com.anshlabs.clock.uicomponents.StopwatchCircleView
             android:id="@+id/stopwatch_circle"
             android:layout_width="0dp"
             android:layout_height="0dp"

@@ -51,14 +51,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.AutoSilenceDurationPreference
+        <com.anshlabs.clock.settings.custompreference.AutoSilenceDurationPreference
             android:key="key_timer_auto_silence_duration"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/auto_silence_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.AlarmVolumePreference
+        <com.anshlabs.clock.settings.custompreference.AlarmVolumePreference
             android:key="key_volume_setting"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/alarm_volume_title"
@@ -66,7 +66,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.VolumeCrescendoDurationPreference
+        <com.anshlabs.clock.settings.custompreference.VolumeCrescendoDurationPreference
             android:key="key_timer_volume_crescendo_duration"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/crescendo_duration_title"
@@ -107,7 +107,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_external_audio_device_volume"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/external_audio_device_volume_title"
@@ -134,7 +134,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.VibrationPatternPreference
+        <com.anshlabs.clock.settings.custompreference.VibrationPatternPreference
             android:key="key_timer_vibration_pattern"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/vibration_pattern_title"
@@ -191,7 +191,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_timer_shake_intensity"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/shake_intensity_title"
@@ -237,14 +237,14 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.TimerButtonValuePreference
+        <com.anshlabs.clock.settings.custompreference.TimerButtonValuePreference
             android:key="key_timer_add_time_button_value"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/default_time_to_add_to_timer_title"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.TimerButtonValuePreference
+        <com.anshlabs.clock.settings.custompreference.TimerButtonValuePreference
             android:key="key_timer_remove_time_button_value"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/default_time_to_remove_to_timer_title"

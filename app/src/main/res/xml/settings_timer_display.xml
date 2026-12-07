@@ -78,7 +78,7 @@
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_running_timer_indicator_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/running_timer_indicator_color_title"
@@ -86,7 +86,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_paused_timer_indicator_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/paused_timer_indicator_color_title"
@@ -94,7 +94,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_expired_timer_indicator_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/expired_timer_indicator_color_title"
@@ -102,7 +102,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_missed_timer_indicator_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/missed_timer_indicator_color_title"
@@ -110,7 +110,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_timer_ringtone_title_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/ringtone_title_color"
@@ -134,7 +134,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.ColorPickerPreference
+        <com.anshlabs.clock.settings.custompreference.ColorPickerPreference
             android:key="key_timer_shadow_color"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/shadow_color_title"
@@ -142,7 +142,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_timer_shadow_offset"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/shadow_offset_title"
@@ -166,7 +166,7 @@
             app:singleLineTitle="false"
             tools:title="@string/background_image_title" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_timer_blur_intensity"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/blur_intensity_title"

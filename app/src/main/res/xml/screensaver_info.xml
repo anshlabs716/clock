@@ -4,5 +4,5 @@
 -->
 
 <dream xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="com.best.deskclock.settings.ScreensaverSettingsActivity"
+    android:settingsActivity="com.anshlabs.clock.settings.ScreensaverSettingsActivity"
     android:previewImage="@mipmap/ic_launcher" />

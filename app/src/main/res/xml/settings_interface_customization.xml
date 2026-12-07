@@ -66,7 +66,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_central_fab_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/central_fab_size_title"
@@ -76,7 +76,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_side_fab_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/side_fab_size_title"

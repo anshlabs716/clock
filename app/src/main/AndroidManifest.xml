@@ -53,7 +53,7 @@
     </queries>
 
     <application
-        android:name="com.best.deskclock.DeskClockApplication"
+        android:name="com.anshlabs.clock.DeskClockApplication"
         android:allowBackup="false"
         android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
@@ -80,13 +80,13 @@
         <!-- ============================================================== -->
 
         <activity
-            android:name="com.best.deskclock.setup.FirstLaunch"
+            android:name="com.anshlabs.clock.setup.FirstLaunch"
             android:launchMode="singleTask"
             android:theme="@style/Theme.DeskClock">
         </activity>
 
         <activity
-            android:name="com.best.deskclock.DeskClock"
+            android:name="com.anshlabs.clock.DeskClock"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustPan">
@@ -99,13 +99,13 @@
         </activity>
 
         <activity
-            android:name="com.best.deskclock.ringtone.RingtonePickerActivity"
+            android:name="com.anshlabs.clock.ringtone.RingtonePickerActivity"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@style/Theme.DeskClock" />
 
         <activity
-            android:name="com.best.deskclock.worldclock.CitySelectionActivity"
+            android:name="com.anshlabs.clock.worldclock.CitySelectionActivity"
             android:excludeFromRecents="true"
             android:label="@string/label_cities"
             android:parentActivityName=".DeskClock"
@@ -113,7 +113,7 @@
             android:theme="@style/Theme.DeskClock" />
 
         <activity
-            android:name="com.best.deskclock.settings.SettingsActivity"
+            android:name="com.anshlabs.clock.settings.SettingsActivity"
             android:excludeFromRecents="true"
             android:label="@string/settings"
             android:parentActivityName=".DeskClock"
@@ -126,21 +126,21 @@
         </activity>
 
         <activity
-            android:name="com.best.deskclock.settings.PermissionsManagementActivity"
+            android:name="com.anshlabs.clock.settings.PermissionsManagementActivity"
             android:excludeFromRecents="true"
             android:label="@string/permission_management_settings"
             android:taskAffinity=""
             android:theme="@style/Theme.DeskClock" />
 
         <activity
-            android:name="com.best.deskclock.controller.HandleShortcuts"
+            android:name="com.anshlabs.clock.controller.HandleShortcuts"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
 
         <service
-            android:name="com.best.deskclock.base.KeepAliveService"
+            android:name="com.anshlabs.clock.base.KeepAliveService"
             android:directBootAware="true"
             android:enabled="true"
             android:exported="false"
@@ -155,7 +155,7 @@
         <!-- ============================================================== -->
 
         <activity
-            android:name="com.best.deskclock.controller.HandleApiCalls"
+            android:name="com.anshlabs.clock.controller.HandleApiCalls"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
@@ -175,10 +175,10 @@
         </activity>
 
         <activity-alias
-            android:name="com.best.deskclock.HandleSetAlarmApiCalls"
+            android:name="com.anshlabs.clock.HandleSetAlarmApiCalls"
             android:permission="com.android.alarm.permission.SET_ALARM"
             android:exported="true"
-            android:targetActivity="com.best.deskclock.controller.HandleApiCalls">
+            android:targetActivity="com.anshlabs.clock.controller.HandleApiCalls">
             <intent-filter>
                 <action android:name="android.intent.action.SET_ALARM" />
                 <action android:name="android.intent.action.SET_TIMER" />
@@ -192,7 +192,7 @@
         <!-- ============================================================== -->
 
         <activity
-            android:name="com.best.deskclock.alarms.AlarmActivity"
+            android:name="com.anshlabs.clock.alarms.AlarmActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:resizeableActivity="false"
@@ -204,7 +204,7 @@
             android:windowSoftInputMode="stateAlwaysHidden"
             tools:ignore="DiscouragedApi, NonResizeableActivity" />
 
-        <activity android:name="com.best.deskclock.alarms.AlarmActionRoutingActivity"
+        <activity android:name="com.anshlabs.clock.alarms.AlarmActionRoutingActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
@@ -213,24 +213,24 @@
             android:theme="@android:style/Theme.NoDisplay" />
 
         <activity
-            android:name="com.best.deskclock.settings.AlarmDisplayPreviewActivity"
+            android:name="com.anshlabs.clock.settings.AlarmDisplayPreviewActivity"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@style/Theme.DeskClock.Wallpaper" />
 
         <activity
-            android:name="com.best.deskclock.alarms.alarmselection.AlarmSelectionActivity"
+            android:name="com.anshlabs.clock.alarms.alarmselection.AlarmSelectionActivity"
             android:label="@string/dismiss_alarm"
             android:theme="@android:style/Theme.Material.Dialog.NoActionBar" />
 
         <provider
-            android:name="com.best.deskclock.provider.ClockProvider"
+            android:name="com.anshlabs.clock.provider.ClockProvider"
             android:authorities="${applicationId}"
             android:directBootAware="true"
             android:exported="false" />
 
         <receiver
-            android:name="com.best.deskclock.alarms.AlarmInitReceiver"
+            android:name="com.anshlabs.clock.alarms.AlarmInitReceiver"
             android:directBootAware="true"
             android:exported="true">
             <intent-filter>
@@ -245,7 +245,7 @@
         </receiver>
 
         <receiver
-            android:name="com.best.deskclock.base.PackageReplacedReceiver"
+            android:name="com.anshlabs.clock.base.PackageReplacedReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
@@ -253,12 +253,12 @@
         </receiver>
 
         <receiver
-            android:name="com.best.deskclock.alarms.AlarmStateManager"
+            android:name="com.anshlabs.clock.alarms.AlarmStateManager"
             android:exported="false"
             android:directBootAware="true" />
 
         <service
-            android:name="com.best.deskclock.alarms.AlarmService"
+            android:name="com.anshlabs.clock.alarms.AlarmService"
             android:exported="false"
             android:directBootAware="true"
             android:foregroundServiceType="systemExempted">
@@ -269,7 +269,7 @@
         <!-- ============================================================== -->
 
         <activity
-            android:name="com.best.deskclock.timer.ExpiredTimersActivity"
+            android:name="com.anshlabs.clock.timer.ExpiredTimersActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
@@ -282,18 +282,18 @@
             tools:ignore="DiscouragedApi, NonResizeableActivity" />
 
         <activity
-            android:name="com.best.deskclock.settings.TimerDisplayPreviewActivity"
+            android:name="com.anshlabs.clock.settings.TimerDisplayPreviewActivity"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@style/Theme.DeskClock.Wallpaper" />
 
         <receiver
-            android:name="com.best.deskclock.timer.TimerAlertReceiver"
+            android:name="com.anshlabs.clock.timer.TimerAlertReceiver"
             android:exported="false"
             android:directBootAware="true" />
 
         <service
-            android:name="com.best.deskclock.timer.TimerService"
+            android:name="com.anshlabs.clock.timer.TimerService"
             android:description="@string/timer_service_desc"
             android:exported="false"
             android:directBootAware="true"
@@ -305,7 +305,7 @@
         <!-- ============================================================== -->
 
         <receiver
-            android:name="com.best.deskclock.stopwatch.StopwatchReceiver"
+            android:name="com.anshlabs.clock.stopwatch.StopwatchReceiver"
             android:directBootAware="true"
             android:exported="false" />
 
@@ -314,7 +314,7 @@
         <!-- ============================================================== -->
 
         <activity
-            android:name="com.best.deskclock.screensaver.ScreensaverActivity"
+            android:name="com.anshlabs.clock.screensaver.ScreensaverActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:resizeableActivity="false"
@@ -323,19 +323,19 @@
             tools:ignore="DiscouragedApi, NonResizeableActivity" />
 
         <activity
-            android:name="com.best.deskclock.settings.ScreensaverSettingsActivity"
+            android:name="com.anshlabs.clock.settings.ScreensaverSettingsActivity"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@style/Theme.DeskClock" />
 
         <service
-            android:name="com.best.deskclock.screensaver.Screensaver"
+            android:name="com.anshlabs.clock.screensaver.Screensaver"
             android:exported="true"
             android:label="@string/app_label"
             android:permission="android.permission.BIND_DREAM_SERVICE">
             <intent-filter>
                 <action android:name="android.service.dreams.DreamService" />
-                <action android:name="com.best.deskclock.NEXT_ALARM_CHANGED_BY_CLOCK" />
+                <action android:name="com.anshlabs.clock.NEXT_ALARM_CHANGED_BY_CLOCK" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -347,7 +347,7 @@
         <!-- Receiver for handling the daily update of app widgets at midnight
              and more mainly the widgets that display the date -->
         <receiver
-            android:name="com.best.deskclock.widgets.DailyWidgetUpdateReceiver"
+            android:name="com.anshlabs.clock.widgets.DailyWidgetUpdateReceiver"
             android:directBootAware="true">
         </receiver>
 
@@ -357,13 +357,13 @@
 
         <!-- Analog clock -->
         <activity
-            android:name="com.best.deskclock.widgets.WidgetConfiguration$AnalogWidgetConfiguration"
+            android:name="com.anshlabs.clock.widgets.WidgetConfiguration$AnalogWidgetConfiguration"
             android:excludeFromRecents="true"
             android:label="@string/analog_widget"
             android:theme="@style/Theme.DeskClock" />
 
         <receiver
-            android:name="com.best.deskclock.widgets.AnalogAppWidgetProvider"
+            android:name="com.anshlabs.clock.widgets.AnalogAppWidgetProvider"
             android:exported="true"
             android:label="@string/analog_widget">
             <intent-filter>
@@ -376,13 +376,13 @@
 
         <!-- Digital clock -->
         <activity
-            android:name="com.best.deskclock.widgets.WidgetConfiguration$DigitalWidgetConfiguration"
+            android:name="com.anshlabs.clock.widgets.WidgetConfiguration$DigitalWidgetConfiguration"
             android:excludeFromRecents="true"
             android:label="@string/digital_widget"
             android:theme="@style/Theme.DeskClock" />
 
         <receiver
-            android:name="com.best.deskclock.widgets.DigitalAppWidgetProvider"
+            android:name="com.anshlabs.clock.widgets.DigitalAppWidgetProvider"
             android:exported="true"
             android:label="@string/digital_widget">
             <intent-filter>
@@ -392,7 +392,7 @@
                 <action android:name="android.intent.action.APPLICATION_LOCALE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="com.best.deskclock.ON_DAY_CHANGE" />
+                <action android:name="com.anshlabs.clock.ON_DAY_CHANGE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -400,19 +400,19 @@
         </receiver>
 
         <service
-            android:name="com.best.deskclock.widgets.AppWidgetCityService$DigitalAppWidgetCityService"
+            android:name="com.anshlabs.clock.widgets.AppWidgetCityService$DigitalAppWidgetCityService"
             android:exported="true"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
 
         <!-- Vertical clock -->
         <activity
-            android:name="com.best.deskclock.widgets.WidgetConfiguration$VerticalWidgetConfiguration"
+            android:name="com.anshlabs.clock.widgets.WidgetConfiguration$VerticalWidgetConfiguration"
             android:excludeFromRecents="true"
             android:label="@string/vertical_widget"
             android:theme="@style/Theme.DeskClock" />
 
         <receiver
-            android:name="com.best.deskclock.widgets.VerticalAppWidgetProvider"
+            android:name="com.anshlabs.clock.widgets.VerticalAppWidgetProvider"
             android:exported="true"
             android:label="@string/vertical_widget">
             <intent-filter>
@@ -430,13 +430,13 @@
 
         <!-- Next alarm -->
         <activity
-            android:name="com.best.deskclock.widgets.WidgetConfiguration$NextAlarmWidgetConfiguration"
+            android:name="com.anshlabs.clock.widgets.WidgetConfiguration$NextAlarmWidgetConfiguration"
             android:excludeFromRecents="true"
             android:label="@string/next_alarm_widget"
             android:theme="@style/Theme.DeskClock" />
 
         <receiver
-            android:name="com.best.deskclock.widgets.NextAlarmAppWidgetProvider"
+            android:name="com.anshlabs.clock.widgets.NextAlarmAppWidgetProvider"
             android:exported="true"
             android:label="@string/next_alarm_widget">
             <intent-filter>
@@ -458,7 +458,7 @@
 
         <!-- Alarm tile -->
         <service
-            android:name="com.best.deskclock.tiles.AlarmTileService"
+            android:name="com.anshlabs.clock.tiles.AlarmTileService"
             android:exported="true"
             android:label="@string/menu_alarm"
             android:icon="@drawable/ic_tab_alarm_static"
@@ -474,7 +474,7 @@
 
         <!-- Timer tile -->
         <service
-            android:name="com.best.deskclock.tiles.TimerTileService"
+            android:name="com.anshlabs.clock.tiles.TimerTileService"
             android:exported="true"
             android:label="@string/menu_timer"
             android:icon="@drawable/ic_tab_timer_static"
@@ -490,7 +490,7 @@
 
         <!-- Stopwatch tile -->
         <service
-            android:name="com.best.deskclock.tiles.StopwatchTileService"
+            android:name="com.anshlabs.clock.tiles.StopwatchTileService"
             android:exported="true"
             android:label="@string/menu_stopwatch"
             android:icon="@drawable/ic_tab_stopwatch_static"
@@ -506,7 +506,7 @@
 
         <!-- Screensaver tile -->
         <service
-            android:name="com.best.deskclock.tiles.ScreensaverTileService"
+            android:name="com.anshlabs.clock.tiles.ScreensaverTileService"
             android:exported="true"
             android:label="@string/screensaver_settings_title"
             android:icon="@drawable/ic_screensaver"

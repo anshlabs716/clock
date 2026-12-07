@@ -102,7 +102,7 @@
         app:layout_constrainedHeight="true"
         app:layout_constraintVertical_bias="0">
 
-        <com.best.deskclock.uicomponents.TextTime
+        <com.anshlabs.clock.uicomponents.TextTime
             android:id="@+id/digital_clock"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

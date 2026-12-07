@@ -108,6 +108,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    kotlin {
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        }
+    }
+
     buildFeatures {
         buildConfig = true
         viewBinding = true
@@ -120,7 +126,7 @@ android {
 
     ndkVersion = '30.0.16248370'
 
-    namespace = 'com.best.deskclock'
+    namespace = 'com.anshlabs.clock'
 }
 
 dependencies {

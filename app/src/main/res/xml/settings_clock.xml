@@ -44,7 +44,7 @@
             app:singleLineTitle="false"
             tools:isPreferenceVisible="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_analog_clock_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/analog_clock_size_title"
@@ -78,7 +78,7 @@
             app:singleLineTitle="false"
             tools:title="@string/custom_font_title" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_digital_clock_font_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/clock_font_size"
@@ -103,7 +103,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_date_and_next_alarm_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:summary="@string/label_default"
@@ -154,7 +154,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_city_name_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/city_name_size_title"
@@ -164,7 +164,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_city_time_difference_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/city_difference_time_size_title"
@@ -174,7 +174,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_city_note_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/city_note_size_title"
@@ -184,7 +184,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_city_digital_clock_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/city_digital_clock_size_title"
@@ -194,7 +194,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.CustomSliderPreference
+        <com.anshlabs.clock.settings.custompreference.CustomSliderPreference
             android:key="key_city_analog_clock_size"
             android:layout="@layout/settings_preference_slider_layout"
             android:title="@string/city_analog_clock_size_title"
@@ -220,7 +220,7 @@
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
 
-        <com.best.deskclock.settings.custompreference.TimeZonePreference
+        <com.anshlabs.clock.settings.custompreference.TimeZonePreference
             android:key="key_home_time_zone"
             android:layout="@layout/settings_preference_layout"
             android:title="@string/home_time_zone"
