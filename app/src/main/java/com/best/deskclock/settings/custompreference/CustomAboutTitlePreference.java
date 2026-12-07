@@ -40,7 +40,7 @@ public class CustomAboutTitlePreference extends Preference {
 
         SettingsAboutTitleBinding binding = SettingsAboutTitleBinding.bind(holder.itemView);
 
-        binding.slogan.setTypeface(mRegularTypeface);
+        binding.title.setTypeface(mRegularTypeface);
     }
 
 }

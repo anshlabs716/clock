@@ -30,12 +30,4 @@
         tools:text="@string/app_label"
         tools:textStyle="bold" />
 
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/slogan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="@string/app_slogan"
-        android:textSize="16sp" />
-
 </LinearLayout>
