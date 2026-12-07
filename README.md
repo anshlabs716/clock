@@ -129,7 +129,6 @@ See the [LICENSE](LICENSE) file for full details.
 * 💻 Code references and inspiration from:
     * [BlackyHawky/Clock](https://github.com/BlackyHawky/Clock) — the direct upstream of this fork
     * [LineageOS](https://github.com/LineageOS/android_packages_apps_DeskClock)
-    * [crDroid Android](https://github.com/crdroidandroid/android_packages_apps_DeskClock)
     * [AOSP DeskClock](https://android.googlesource.com/platform/packages/apps/DeskClock/)
 * 🌍 Translations by the upstream community via [Weblate](https://translate.codeberg.org/projects/clock/)
 * 🤝 Thanks to all upstream [contributors](https://github.com/BlackyHawky/Clock/graphs/contributors) and to [BlackyHawky](https://github.com/BlackyHawky) for maintaining the original project
