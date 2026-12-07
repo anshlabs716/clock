@@ -37,6 +37,13 @@
             tools:text="@string/app_label" />
 
         <com.google.android.material.textview.MaterialTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/app_slogan"
+            android:textSize="16sp" />
+
+        <com.google.android.material.textview.MaterialTextView
             android:id="@+id/first_launch_app_version"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

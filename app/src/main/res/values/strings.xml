@@ -1547,7 +1547,7 @@
     <!-- Menu item About -->
     <string name="about_title">About</string>
     <!-- App slogan -->
-    <string name="app_slogan">100% FOSS Clock, based on AOSP</string>
+    <string name="app_slogan">A clean, simple clock based on AOSP Clock</string>
     <!-- Version for about screen -->
     <string name="version">Version</string>
     <!-- Version text [CHAR LIMIT=30] -->

@@ -1,14 +1,16 @@
 <!--suppress CheckImageSize -->
 # <img width="24" height="24" alt="image" src="/fastlane/metadata/android/en-US/images/icon.png" /> Clock
-**Clock** is a customizable, privacy‑first, open-source clock app inspired by AOSP Clock.  
-It combines modern design, powerful features, and transparency — giving you full control over your time.
 
-> **Fork notice:** this is a fork of [BlackyHawky/Clock](https://github.com/BlackyHawky/Clock) maintained by [Ansh Labs](https://github.com/anshlabs716), published as `com.anshlabs.clock`. The codebase is being migrated from Java to Kotlin while preserving all features.
+**A clean, simple clock based on AOSP Clock.**
+Customizable, privacy-first, and open source — alarms, timer, stopwatch, world clock, widgets and Quick Settings tiles.
+
+This is the **Ansh Labs** fork of [BlackyHawky/Clock](https://github.com/BlackyHawky/Clock) (which is itself based on the AOSP DeskClock), published as `com.anshlabs.clock`. The codebase is being migrated from Java to Kotlin while preserving every feature, the existing architecture, and the XML + ViewBinding UI.
 
 # 📑 Table of Contents
 
 - [Download](#-download)
 - [Features](#-features)
+- [Build](#-build)
 - [Common Issues](#-common-issues)
 - [Contributing](#-contributing)
 - [License](#-license)
@@ -17,18 +19,16 @@ It combines modern design, powerful features, and transparency — giving you fu
 
 # 📥 Download
 
-[<img src="/images/badge_github.png" alt="Get it on GitHub" height="80">](https://github.com/BlackyHawky/Clock/releases)
-[<img src="/images/badge_f-droid.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.best.deskclock/)
-[<img src="/images/badge_izzy_on_droid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/fdroid/index/apk/com.best.deskclock/)
-[<img src="/images/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/BlackyHawky/Clock/releases)
+[<img src="/images/badge_github.png" alt="Get it on GitHub" height="80">](https://github.com/anshlabs716/Clock/releases)
+[<img src="/images/badge_obtainium.png" alt="Get it on Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/anshlabs716/Clock/releases)
 
-> [!NOTE]  
+> [!NOTE]
 > **Build variants:**
-> - **Release:** Stable versions recommended for everyday use (available on all platforms above).
-> - **Nightly:** Experimental builds with the latest changes, may be unstable (available on GitHub, and also on Obtainium if you enable _"Include prereleases"_).
-> - **Debug:** Developer-oriented builds with extra logging and diagnostics (available only on GitHub).
+> - **Release:** stable versions, recommended for everyday use.
+> - **Nightly:** experimental builds with the latest changes.
+> - **Debug:** developer builds with extra logging (GitHub only).
 >
-> All variants (Release, Nightly, Debug) can be installed side by side without conflict.
+> All variants install side by side without conflict (`com.anshlabs.clock`, `.nightly`, `.debug`), and alongside the upstream app.
 
 # ✨ Features
 
@@ -63,34 +63,32 @@ It combines modern design, powerful features, and transparency — giving you fu
   * Material Design UI
   * Support for [Direct Boot](https://developer.android.com/privacy-and-security/direct-boot)
   * Alarm support on some Snapdragon devices when powered off
-  * [Reproducible Builds](https://reproducible-builds.org/) for transparency
+  * Reproducible release builds
 
-> [!NOTE]  
+> [!NOTE]
 > Some extra features may not work on certain devices:
-> - **Direct Boot support**: see the discussion [here](https://github.com/BlackyHawky/Clock/issues/396).
-> - **Power‑off alarm on Snapdragon devices**: may fail even if the _"com.qualcomm.qti.poweroffalarm"_ system app is present. See the discussion [here](https://github.com/BlackyHawky/Clock/issues/88).
+> - **Direct Boot support**: see the upstream discussion [here](https://github.com/BlackyHawky/Clock/issues/396).
+> - **Power-off alarm on Snapdragon devices**: may fail even if the _"com.qualcomm.qti.poweroffalarm"_ system app is present. See the upstream discussion [here](https://github.com/BlackyHawky/Clock/issues/88).
+
+# 🔨 Build
+
+```
+JDK 21, Android SDK Platform 37.0, build-tools 36.0.0
+./gradlew :app:assembleRelease
+```
+
+Release builds are signed with a local `keystore.jks` / `keystore.properties` (not committed) and are minified with R8.
 
 # 🐞 Common Issues
 
 * Device-specific issues may occur due to limited testing.
-* On Android 14+ with HyperOS, the _"Full screen notification"_ permission may be revoked. Possible solution [here](https://github.com/BlackyHawky/Clock/discussions/303#discussioncomment-13407709).
-* MIUI users may face problems due to aggressive battery optimizations.
-  * Please make sure that battery optimizations are disabled for the app before opening an issue.
-* For ZTE devices, go to: _Settings_ → _Battery_ → _Apps AI-control_ → _Clock_ → Set _Auto-start_, _Secondary Launch_, and _Background running_ to _**"Allowed"**_ from _**"Automatic"**_ to ensure alarms trigger correctly.
-
-> [!NOTE]  
-> I’m not an expert developer, so some problems may require community help to solve.
+* On Android 14+ with HyperOS, the _"Full screen notification"_ permission may be revoked.
+* MIUI users may face problems due to aggressive battery optimizations — disable them for Clock before opening an issue.
+* For ZTE devices, go to: _Settings_ → _Battery_ → _Apps AI-control_ → _Clock_ → set _Auto-start_, _Secondary Launch_, and _Background running_ to _**"Allowed"**_ so alarms trigger correctly.
 
 # 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on reporting issues, translations, and code contributions.
-
-<details>
-<summary><b>Click here to see the translation status</b></summary>
-<br>
-
-[![Translation status](https://translate.codeberg.org/widget/clock/clock/multi-auto.svg)](https://translate.codeberg.org/engage/clock/)
-</details>
+Issues and pull requests are welcome at [anshlabs716/Clock](https://github.com/anshlabs716/Clock).
 
 # 📜 License
 
@@ -101,7 +99,7 @@ This strong copyleft license requires that any modifications or larger works usi
 
 See the [LICENSE](LICENSE) file for full details.
 
-> [!NOTE]  
+> [!NOTE]
 > Since Clock is based on **AOSP Clock**, which is licensed under **Apache License 2.0**, an additional [Apache 2.0](LICENSE-Apache-2.0) license file is provided in this repository.
 
 # 📷 Screenshots
@@ -126,9 +124,12 @@ See the [LICENSE](LICENSE) file for full details.
 </details>
 
 # 🏅 Credits
+
 * 🖼️ **App icon** inspired by [LineageOS DeskClock](https://github.com/LineageOS/android_packages_apps_DeskClock), modified by [BlackyHawky](https://github.com/BlackyHawky)
 * 💻 Code references and inspiration from:
+    * [BlackyHawky/Clock](https://github.com/BlackyHawky/Clock) — the direct upstream of this fork
     * [LineageOS](https://github.com/LineageOS/android_packages_apps_DeskClock)
     * [crDroid Android](https://github.com/crdroidandroid/android_packages_apps_DeskClock)
-* 🌍 Translations provided by the community via [Weblate](https://translate.codeberg.org/projects/clock/)
-* 🤝 Thanks to all [contributors](https://github.com/BlackyHawky/Clock/graphs/contributors) who help improve Clock
+    * [AOSP DeskClock](https://android.googlesource.com/platform/packages/apps/DeskClock/)
+* 🌍 Translations by the upstream community via [Weblate](https://translate.codeberg.org/projects/clock/)
+* 🤝 Thanks to all upstream [contributors](https://github.com/BlackyHawky/Clock/graphs/contributors) and to [BlackyHawky](https://github.com/BlackyHawky) for maintaining the original project
