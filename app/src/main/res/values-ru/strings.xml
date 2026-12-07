@@ -256,7 +256,7 @@
     <string name="clock_color_title">Цвет основных часов</string>
     <string name="clock_settings_summary">Настройка стиля, шрифта, часового пояса, даты и времени на устройстве</string>
     <string name="next_alarm_color_title">Цвет следующего будильника</string>
-    <string name="first_launch_important_info_message">Чтобы гарантировать правильную работу приложения, &lt;b&gt;некоторые настройки вашего устройства должны быть изменены:&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;ОПТИМИЗАЦИЯ РАСХОДА ЗАРЯДА БАТАРЕИ;&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;УВЕДОМЛЕНИЯ;&lt;/b&gt; &lt;br&gt; &lt;br&gt; %s &lt;i&gt;В зависимости от версии Android на вашем устройстве, некоторые из этих настроек уже оптимизированы (например, уведомления).&lt;/i&gt; &lt;br&gt; &lt;br&gt; Вы можете изменить их сейчас или позже в настройках управления разрешениями:</string>
+    <string name="first_launch_important_info_message">Чтобы гарантировать правильную работу приложения, некоторые настройки вашего устройства должны быть изменены: &lt;br&gt; &lt;br&gt; • ОПТИМИЗАЦИЯ РАСХОДА ЗАРЯДА БАТАРЕИ; &lt;br&gt; &lt;br&gt; • УВЕДОМЛЕНИЯ; &lt;br&gt; &lt;br&gt; %s &lt;i&gt;В зависимости от версии Android на вашем устройстве, некоторые из этих настроек уже оптимизированы (например, уведомления).&lt;/i&gt; &lt;br&gt; &lt;br&gt; Вы можете изменить их сейчас или позже в настройках управления разрешениями:</string>
     <string name="first_launch_dialog_message">Выйти из приложения?</string>
     <string name="display_city_title">Показывать города</string>
     <string name="next_alarm_default_color_title">Цвет по умолчанию для следующего будильника</string>
@@ -335,7 +335,7 @@
     <string name="permission_denied">не предоставлено</string>
     <string name="permission_highly_recommended">крайне рекомендуется</string>
     <string name="actions_category_title">Действия</string>
-    <string name="first_launch_important_info_message_for_SDK34">• &lt;b&gt;УВЕДОМЛЕНИЯ В ПОЛНОЭКРАННОМ РЕЖИМЕ;&lt;/b&gt; &lt;br&gt; &lt;br&gt;</string>
+    <string name="first_launch_important_info_message_for_SDK34">• УВЕДОМЛЕНИЯ В ПОЛНОЭКРАННОМ РЕЖИМЕ; &lt;br&gt; &lt;br&gt;</string>
     <string name="permission_granted">предоставлено</string>
     <string name="alarm_title_color">Цвет будильника</string>
     <string name="snooze_button_color">Цвет кнопки \"Отложить\"</string>

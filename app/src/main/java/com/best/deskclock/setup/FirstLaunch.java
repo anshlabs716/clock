@@ -88,7 +88,8 @@ public class FirstLaunch extends BaseActivity {
 
             v.setPadding(bars.left, bars.top, bars.right, 0);
 
-            mBinding.firstLaunchContent.setPadding(0, 0, 0, bars.bottom);
+            // Keep the pinned button bar above the navigation bar
+            mBinding.buttonsBar.setPadding(0, 0, 0, bars.bottom);
         });
     }
 

@@ -331,7 +331,7 @@
     <string name="notifications_dialog_text">이 앱은 알람 설정뿐만 아니라 타이머 및 스톱워치 모드도 제공합니다.\n\n모든 모드에서 알림을 정상적으로 표시하려면, 특히 알람이 제대로 울리도록 하려면 이 앱의 알림을 허용하는 것을 권장합니다.</string>
     <string name="description_direction_both_for_occasional_alarm">왼쪽으로 스와이프하여 잠시 미루거나 오른쪽으로 스와이프하여 알람 삭제</string>
     <string name="denied_permission_label">권한 거부됨</string>
-    <string name="first_launch_important_info_message_for_SDK34">• &lt;b&gt;전체 화면 알림&lt;/b&gt; &lt;br&gt; &lt;br&gt;</string>
+    <string name="first_launch_important_info_message_for_SDK34">• 전체 화면 알림 &lt;br&gt; &lt;br&gt;</string>
     <string name="shake_intensity_title">흔들기 강도</string>
     <string name="screensaver_preview_summary">화면 보호기 지금 시작</string>
     <string name="sort_timer_title">타이머 정렬</string>
@@ -383,7 +383,7 @@
     <string name="version_text">버전 <xliff:g id="VERSION_NUMBER" example="1.0">%1$s</xliff:g></string>
     <string name="about_github_link">GitHub에서 보기</string>
     <string name="sort_name">이름</string>
-    <string name="first_launch_important_info_message">앱이 정상적으로 작동하려면 &lt;b&gt;기기의 일부 설정을 변경해야 합니다.&lt;/b&gt;&lt;br&gt;&lt;br&gt; • &lt;b&gt;배터리 사용량 최적화&lt;/b&gt;&lt;br&gt; &lt;br&gt; • &lt;b&gt;알림&lt;/b&gt; &lt;br&gt; &lt;br&gt;%s&lt;i&gt;사용 중인 Android 버전에 따라 알림 등 일부 설정은 이미 최적화되어 있을 수 있습니다.&lt;/i&gt;&lt;br&gt;&lt;br&gt;이 설정은 나중에 권한 관리 설정에서도 변경할 수 있습니다.</string>
+    <string name="first_launch_important_info_message">앱이 정상적으로 작동하려면 기기의 일부 설정을 변경해야 합니다.&lt;br&gt;&lt;br&gt; • 배터리 사용량 최적화&lt;br&gt; &lt;br&gt; • 알림 &lt;br&gt; &lt;br&gt;%s&lt;i&gt;사용 중인 Android 버전에 따라 알림 등 일부 설정은 이미 최적화되어 있을 수 있습니다.&lt;/i&gt;&lt;br&gt;&lt;br&gt;이 설정은 나중에 권한 관리 설정에서도 변경할 수 있습니다.</string>
     <string name="about_translate_link">Codeberg에서 앱 번역</string>
     <string name="translate_dialog_message">Codeberg 페이지를 엽니다.\n\n%s</string>
     <string name="alarm_settings_summary">스타일, 글꼴, 기본 벨소리, 음량, 알람 해제나 미루기 동작, 한 주의 시작 요일, 미리 알림 시간 사용자 지정</string>

@@ -268,7 +268,7 @@
     <string name="first_launch_version">Version %s</string>
     <string name="first_launch_main_feature_title">HAUPTMERKMALE</string>
     <string name="first_launch_main_feature_link">… und vieles mehr!</string>
-    <string name="first_launch_important_info_message_for_SDK34">• &lt;b&gt;VOLLBILD-&amp;#x200b;BENACHRICHTIGUNGEN;&lt;/b&gt; &lt;br&gt; &lt;br&gt;</string>
+    <string name="first_launch_important_info_message_for_SDK34">• VOLLBILD-&amp;#x200b;BENACHRICHTIGUNGEN; &lt;br&gt; &lt;br&gt;</string>
     <string name="first_launch_dialog_title">Beenden</string>
     <string name="date_default_color_title">Standardfarbe für Datum verwenden</string>
     <string name="next_alarm_default_color_title">Standardfarbe für nächsten Wecker verwenden</string>
@@ -321,7 +321,7 @@
     <string name="clock_default_color_title">Standardfarbe für Hauptuhr verwenden</string>
     <string name="FSN_dialog_title">Vollbild-​Benachrichtigungen</string>
     <string name="first_launch_main_feature_message">► Helles, dunkles oder System-Thema; &lt;br&gt; &lt;br&gt; ► Anpassbarer Bildschirmschoner; &lt;br&gt; &lt;br&gt; ► Anpassbare Widgets; &lt;br&gt; &lt;br&gt; ► Unterstützung für Kacheln in den Schnelleinstellungen (für Android 7+); &lt;br&gt; &lt;br&gt; ► Sichern und Wiederherstellen von Einstellungen (außer benutzerdefinierte Wecktöne); &lt;br&gt; &lt;br&gt; ► Material-Design und dynamische Farben; &lt;br&gt; &lt;br&gt; ► Stellen der Wecker auf ein bestimmtes Datum; &lt;br&gt; &lt;br&gt; ► Wischen, um einen Wecker zu löschen; &lt;br&gt; &lt;br&gt; ► Duplizieren eines Weckers; &lt;br&gt; &lt;br&gt; ► Kippen und Schütteln zum Verwerfen/Aufschieben eines Weckers; &lt;br&gt; &lt;br&gt; ► Verwerfen/Aufschieben des Weckers mit der Power- oder den Lautstärketasten; &lt;br&gt; &lt;br&gt; ► %s</string>
-    <string name="first_launch_important_info_message">Um sicherzustellen, dass die Anwendung ordnungsgemäß funktioniert, &lt;b&gt;müssen einige Ihrer Geräteeinstellungen geändert werden:&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;AKKU-OPTIMIERUNG;&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;BENACHRICHTIGUNGEN;&lt;/b&gt; &lt;br&gt; &lt;br&gt; %s &lt;i&gt;Abhängig von der Android-Version Ihres Geräts sind einige dieser Einstellungen bereits optimiert (z. B. Benachrichtigungen).&lt;/i&gt; &lt;br&gt; &lt;br&gt; Sie können sie jetzt oder später in den Einstellungen zur Berechtigungsverwaltung ändern:</string>
+    <string name="first_launch_important_info_message">Um sicherzustellen, dass die Anwendung ordnungsgemäß funktioniert, müssen einige Ihrer Geräteeinstellungen geändert werden: &lt;br&gt; &lt;br&gt; • AKKU-OPTIMIERUNG; &lt;br&gt; &lt;br&gt; • BENACHRICHTIGUNGEN; &lt;br&gt; &lt;br&gt; %s &lt;i&gt;Abhängig von der Android-Version Ihres Geräts sind einige dieser Einstellungen bereits optimiert (z. B. Benachrichtigungen).&lt;/i&gt; &lt;br&gt; &lt;br&gt; Sie können sie jetzt oder später in den Einstellungen zur Berechtigungsverwaltung ändern:</string>
     <string name="material_time_picker_style_title">Stil für Zeitauswahl</string>
     <string name="snooze_button_color">Farbe des „Schlummern“-Buttons</string>
     <string name="dismiss_button_color">Farbe des „Verwerfen“-Buttons</string>

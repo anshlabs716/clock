@@ -345,7 +345,7 @@
     <string name="screensaver_bold_digital_clock_title">Zegar cyfrowy pogrubiony</string>
     <string name="first_launch_main_feature_link">… i wiele więcej!</string>
     <string name="first_launch_important_info_title">WAŻNE INFORMACJE</string>
-    <string name="first_launch_important_info_message">Aby aplikacja działała prawidłowo, &lt;b&gt;należy zmienić niektóre ustawienia urządzenia:&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;OPTYMALIZACJA BATERII;&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;POWIADOMIENIA;&lt;/b&gt; &lt;br&gt; &lt;br&gt; %s &lt;i&gt;W zależności od wersji systemu Android na urządzeniu niektóre z tych ustawień są już zoptymalizowane (np. powiadomienia).&lt;/i&gt; &lt;br&gt; &lt;br&gt; Możesz je zmienić teraz lub później w ustawieniach zarządzania uprawnieniami:</string>
+    <string name="first_launch_important_info_message">Aby aplikacja działała prawidłowo, należy zmienić niektóre ustawienia urządzenia: &lt;br&gt; &lt;br&gt; • OPTYMALIZACJA BATERII; &lt;br&gt; &lt;br&gt; • POWIADOMIENIA; &lt;br&gt; &lt;br&gt; %s &lt;i&gt;W zależności od wersji systemu Android na urządzeniu niektóre z tych ustawień są już zoptymalizowane (np. powiadomienia).&lt;/i&gt; &lt;br&gt; &lt;br&gt; Możesz je zmienić teraz lub później w ustawieniach zarządzania uprawnieniami:</string>
     <string name="background_color_title">Kolor tła</string>
     <string name="display_city_title">Wyświetl miasta</string>
     <string name="clock_default_color_title">Użyj domyślnego koloru dla zegara głównego</string>
@@ -399,7 +399,7 @@
     <string name="description_direction_both_for_occasional_alarm">Przesuń palcem w lewo, aby włączyć drzemkę lub w prawo, aby odrzucić i usunąć alarm</string>
     <string name="permission_dialog_revoke_title">Cofnięcie dostępu</string>
     <string name="sort_manually">Ręcznie (przeciągając)</string>
-    <string name="first_launch_important_info_message_for_SDK34">• &lt;b&gt;POWIADOMIENIA NA PEŁNYM EKRANIE;&lt;/b&gt; &lt;br&gt; &lt;br&gt;</string>
+    <string name="first_launch_important_info_message_for_SDK34">• POWIADOMIENIA NA PEŁNYM EKRANIE; &lt;br&gt; &lt;br&gt;</string>
     <string name="date_default_color_title">Użyj domyślnego koloru dla daty</string>
     <string name="max_clock_font_size_title">Maksymalny rozmiar czcionki głównego zegara</string>
     <string name="next_alarm_no_upcoming_alarm_titles_color">Kolor dla tytułu „Brak nadchodzącego alarmu”</string>

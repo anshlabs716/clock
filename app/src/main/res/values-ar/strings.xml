@@ -528,7 +528,7 @@
     <string name="preview_title">معاينة</string>
     <string name="screensaver_preview_summary">أبدأ تشغيل شاشة التوقف فوراً</string>
     <string name="repetitive_alarm_is_dismissed">أُهمِل المنبه. <xliff:g example="المنبه التالي يوم الاثنين." id="alarm_day">أُعيدت الجدولة إلى %s.</xliff:g></string>
-    <string name="first_launch_important_info_message_for_SDK34">• &lt;b&gt;إشعارات بملء الشاشة;&lt;/b&gt; &lt;br&gt; &lt;br&gt;</string>
+    <string name="first_launch_important_info_message_for_SDK34">• إشعارات بملء الشاشة; &lt;br&gt; &lt;br&gt;</string>
     <string name="first_launch_dialog_title">اخرج</string>
     <string name="first_launch_dialog_message">أمتأكد أنك تريد مغادرة التطبيق؟</string>
     <string name="widgets_settings">ويدجات</string>
@@ -547,7 +547,7 @@
     <string name="first_launch_main_feature_message">◄ مظهر فاتح، داكن أو مظهر النظام؛ &lt;br&gt; &lt;br&gt; ◄ شاشة توقف قابلة للتخصيص؛ &lt;br&gt; &lt;br&gt; ◄ أدوات (widgets) قابلة للتخصيص؛ &lt;br&gt; &lt;br&gt; ◄ دعم المربعات في الإعدادات السريعة (لإصدار أندرويد 7 فما فوق)؛ &lt;br&gt; &lt;br&gt; ◄ نسخ. احتياطي واستعادة بيانات التطبيق (باستثناء نغمات الرنين المخصَّصة)؛ &lt;br&gt; &lt;br&gt; ◄ تصميم \"ماتيريال\" وألوان ديناميكية؛ &lt;br&gt; &lt;br&gt; ◄ ضبط التنبيهات لتاريخ محدّد؛ &lt;br&gt; &lt;br&gt; ◄ السحب لحذف التنبيه؛ &lt;br&gt; &lt;br&gt; ◄ تكرار التنبيه؛ &lt;br&gt; &lt;br&gt; ◄ خاصية القلب والهز لإهمال/تأجيل التنبيه؛ &lt;br&gt; &lt;br&gt; ◄ إيقاف/تأجيل التنبيه باستخدام زر الطاقة أو أزرار الصوت؛ &lt;br&gt; &lt;br&gt; ◄ %s</string>
     <string name="first_launch_main_feature_link">… وأكثر من ذلك بكثير!</string>
     <string name="first_launch_important_info_title">معلومات هامة</string>
-    <string name="first_launch_important_info_message">لضمان عمل التطبيق بشكل صحيح، &lt;b&gt;يجب تغيير بعض إعدادات جهازك:&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;تحسين البطارية؛&lt;/b&gt; &lt;br&gt; &lt;br&gt; • &lt;b&gt;الإشعارات؛&lt;/b&gt; &lt;br&gt; &lt;br&gt; %s *اعتمادًا على إصدار الأندرويد الخاص بجهازك، قد تكون بعض هذه الإعدادات محسنة بالفعل (مثل الإشعارات).* &lt;br&gt; &lt;br&gt; يمكنك تغييرها الآن أو لاحقًا من خلال إعدادات إدارة الأذونات:</string>
+    <string name="first_launch_important_info_message">لضمان عمل التطبيق بشكل صحيح، يجب تغيير بعض إعدادات جهازك: &lt;br&gt; &lt;br&gt; • تحسين البطارية؛ &lt;br&gt; &lt;br&gt; • الإشعارات؛ &lt;br&gt; &lt;br&gt; %s *اعتمادًا على إصدار الأندرويد الخاص بجهازك، قد تكون بعض هذه الإعدادات محسنة بالفعل (مثل الإشعارات).* &lt;br&gt; &lt;br&gt; يمكنك تغييرها الآن أو لاحقًا من خلال إعدادات إدارة الأذونات:</string>
     <string name="display_city_title">عرض المدن</string>
     <string name="display_date_title">عرض التاريخ</string>
     <string name="display_next_alarm_title">عرض المنبه التالي</string>

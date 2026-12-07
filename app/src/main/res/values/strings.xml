@@ -1661,13 +1661,13 @@
     <string name="first_launch_main_feature_link">… and much more!</string>
     <string name="first_launch_important_info_title">IMPORTANT INFORMATION</string>
     <string name="first_launch_important_info_message">
-        To ensure that the application works properly, &lt;b&gt;some of your device settings must be changed:&lt;/b&gt; &lt;br&gt; &lt;br&gt;
-        • &lt;b&gt;BATTERY OPTIMIZATION;&lt;/b&gt; &lt;br&gt; &lt;br&gt;
-        • &lt;b&gt;NOTIFICATIONS;&lt;/b&gt; &lt;br&gt; &lt;br&gt;
+        To ensure that the application works properly, some of your device settings must be changed: &lt;br&gt; &lt;br&gt;
+        • BATTERY OPTIMIZATION; &lt;br&gt; &lt;br&gt;
+        • NOTIFICATIONS; &lt;br&gt; &lt;br&gt;
         %s
         &lt;i&gt;Depending on the Android version of your device, some of these settings are already optimized (e.g. notifications).&lt;/i&gt; &lt;br&gt; &lt;br&gt;
         You can change them now or later in the permission management settings:</string>
-    <string name="first_launch_important_info_message_for_SDK34">• &lt;b&gt;FULL SCREEN NOTIFICATIONS;&lt;/b&gt; &lt;br&gt; &lt;br&gt;</string>
+    <string name="first_launch_important_info_message_for_SDK34">• FULL SCREEN NOTIFICATIONS; &lt;br&gt; &lt;br&gt;</string>
     <string name="first_launch_dialog_title">Quit</string>
     <string name="first_launch_dialog_message">Are you sure you want to leave the application?</string>
 
