@@ -1,0 +1,4 @@
+- Full migration of the codebase from Java to Kotlin (all 256 classes)
+- Package namespace renamed to com.anshlabs.clock throughout
+- New subtitle: "A clean, simple clock based on AOSP Clock"
+- First-launch screen: Later/Now buttons always visible, text de-bolded

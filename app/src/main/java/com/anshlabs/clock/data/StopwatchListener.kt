@@ -1,0 +1,19 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ * modified
+ * SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
+ */
+
+package com.anshlabs.clock.data
+
+/**
+ * The interface through which interested parties are notified of changes to the stopwatch or laps.
+ */
+interface StopwatchListener {
+
+    /**
+     * @param after the stopwatch state after the update
+     */
+    fun stopwatchUpdated(after: Stopwatch)
+
+}
