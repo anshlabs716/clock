@@ -307,7 +307,7 @@ class ClockUtils {
         @JvmStatic
         fun setClockIconTypeface(clock: View) {
             val nextAlarmIconView = clock.findViewById<TextView>(R.id.nextAlarmIcon)
-            nextAlarmIconView.typeface = getAlarmIconTypeface(clock.context)
+            nextAlarmIconView?.typeface = getAlarmIconTypeface(clock.context)
         }
 
         /**

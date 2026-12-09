@@ -335,8 +335,8 @@ abstract class BaseSettingsScreenFragment : PreferenceFragmentCompat() {
 
                 if (mActivityBinding != null) {
                     mActivityBinding!!.actionBar.post {
-                        if (mActivityBinding != null) {
-                            ThemeUtils.applyToolbarTooltips(mActivityBinding!!.actionBar, mGeneralTypeface!!, mDisplayMetrics)
+                        if (mActivityBinding != null && isAdded) {
+                            ThemeUtils.applyToolbarTooltips(mActivityBinding!!.actionBar, getGeneralTypeface(), mDisplayMetrics)
                         }
                     }
                 }
@@ -1292,7 +1292,7 @@ abstract class BaseSettingsScreenFragment : PreferenceFragmentCompat() {
     }
 
     protected fun getGeneralTypeface(): Typeface {
-        return mGeneralTypeface!!
+        return mGeneralTypeface ?: Typeface.DEFAULT
     }
 
     protected fun isVibrationsEnabled(): Boolean {

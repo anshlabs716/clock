@@ -107,7 +107,7 @@ class TabModel(private val mContext: Context, private val mPrefs: SharedPreferen
         if (recentlyHiddenTabs.contains(Tab.ALARMS)) {
             val appContext: Context = mContext.applicationContext
             val cr: ContentResolver = appContext.contentResolver
-            val font: Typeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(mPrefs))!!
+            val font: Typeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(mPrefs)) ?: Typeface.DEFAULT
             val isVibrationsEnabled: Boolean = SettingsDAO.isVibrationsEnabled(mPrefs)
 
             AppExecutors.getDiskIO().execute {

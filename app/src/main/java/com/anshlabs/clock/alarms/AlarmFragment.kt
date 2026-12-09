@@ -586,7 +586,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
 
         if (view != null) {
             view!!.post {
-                if (!isAdded) {
+                if (!isAdded || mBinding == null) {
                     return@post
                 }
 
@@ -1186,7 +1186,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
         if (mIsSearchMode) {
             if (mBinding != null) {
                 mBinding!!.root.post {
-                    if (!isAdded) {
+                    if (!isAdded || mBinding == null) {
                         return@post
                     }
 
@@ -1446,6 +1446,10 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
                 mBinding!!.alarmCategoryTabs.addOnTabSelectedListener(mAlarmTabListener)
 
                 mBinding!!.alarmCategoryTabs.post {
+                    if (!isAdded || mBinding == null) {
+                        return@post
+                    }
+
                     val selectedPos = mBinding!!.alarmCategoryTabs.selectedTabPosition
 
                     if (selectedPos > 0) {
@@ -1588,7 +1592,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
                     if (!animate) {
                         val selectedPos = i
                         mBinding!!.alarmCategoryTabs.post {
-                            if (mBinding != null) {
+                            if (mBinding != null && isAdded) {
                                 mBinding!!.alarmCategoryTabs.setScrollPosition(selectedPos, 0f, true)
                             }
                         }
@@ -1664,7 +1668,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
         } else if (mBinding!!.alarmRecyclerView.isComputingLayout) {
             // RecyclerView is currently computing a layout -> defer update.
             mBinding!!.alarmRecyclerView.post {
-                if (mBinding != null) {
+                if (mBinding != null && isAdded) {
                     setAdapterItems(items, updateToken)
                 }
             }
@@ -1889,7 +1893,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
         if (alarmPosition != RecyclerView.NO_POSITION) {
             val finalPosition = alarmPosition
             mBinding!!.alarmRecyclerView.post {
-                if (mBinding != null) {
+                if (mBinding != null && isAdded) {
                     mBinding!!.alarmRecyclerView.smoothScrollToPosition(finalPosition)
                 }
             }
@@ -1973,7 +1977,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
         alarm.snoozeDuration = SettingsDAO.getSnoozeLength(getPrefs())
         alarm.missedAlarmRepeatLimit = SettingsDAO.getMissedAlarmRepeatLimit(getPrefs())
         alarm.crescendoDuration = SettingsDAO.getAlarmVolumeCrescendoDuration(getPrefs())
-        alarm.alarmVolume = audioManager.getStreamVolume(STREAM_ALARM)
+        alarm.alarmVolume = audioManager?.getStreamVolume(STREAM_ALARM) ?: alarm.alarmVolume
         alarm.backgroundImage = DEFAULT_ALARM_BACKGROUND_IMAGE
         alarm.blurIntensity = SettingsDAO.getAlarmBlurIntensity(getPrefs())
         alarm.mathHardnessLevel = SettingsDAO.getAlarmMathHardnessLevel(getPrefs())
@@ -2013,7 +2017,7 @@ class AlarmFragment : DeskClockFragment(ALARMS), LoaderManager.LoaderCallbacks<C
             setSmoothScrollStableId(Alarm.INVALID_ID)
 
             mBinding!!.alarmRecyclerView.post {
-                if (mBinding != null) {
+                if (mBinding != null && isAdded) {
                     openBottomSheetWhenIdle(newAlarm)
                 }
             }

@@ -268,6 +268,9 @@ open class DeskClock : BaseActivity(), FabContainer {
 
         setContentView(mBinding.root)
 
+        mBinding.deskClockBottomMenu.menu.findItem(R.id.page_clock)?.icon =
+            com.anshlabs.clock.uicomponents.LiveTabClockDrawable.forDensity(resources.displayMetrics.density)
+
         applyWindowInsets()
 
         if (savedInstanceState == null && intent != null && Intent.ACTION_MAIN == intent.action) {
@@ -346,7 +349,11 @@ open class DeskClock : BaseActivity(), FabContainer {
         updateKeepScreenOn()
 
         if (SettingsDAO.isForegroundServiceEnabled(getPrefs())) {
-            ContextCompat.startForegroundService(this, Intent(this, KeepAliveService::class.java))
+            try {
+                ContextCompat.startForegroundService(this, Intent(this, KeepAliveService::class.java))
+            } catch (e: RuntimeException) {
+                LogUtils.e("Failed to start KeepAliveService", e)
+            }
         }
     }
 
@@ -390,7 +397,11 @@ open class DeskClock : BaseActivity(), FabContainer {
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
         }
 
-        mBinding.toolbar.post { ThemeUtils.applyToolbarTooltips(mBinding.toolbar, mGeneralTypeface!!, getDisplayMetrics()) }
+        mBinding.toolbar.post {
+            if (!isFinishing && !isDestroyed) {
+                ThemeUtils.applyToolbarTooltips(mBinding.toolbar, mGeneralTypeface ?: Typeface.DEFAULT, getDisplayMetrics())
+            }
+        }
 
         return true
     }
@@ -545,7 +556,7 @@ open class DeskClock : BaseActivity(), FabContainer {
                 return@OnSharedPreferenceChangeListener
             }
 
-            cachedValues[key] = newValue!!
+            cachedValues[key] = newValue
 
             when (key) {
                 KEY_TOOLBAR_TITLE, KEY_CENTRAL_FAB_SIZE, KEY_SIDE_FAB_SIZE, KEY_TAB_TITLE_VISIBILITY, KEY_TAB_INDICATOR,
@@ -946,12 +957,14 @@ open class DeskClock : BaseActivity(), FabContainer {
 
                     // Install the custom tooltip
                     itemView.setOnLongClickListener { v ->
-                        val item = (v as BottomNavigationItemView).itemData
+                        if (v is BottomNavigationItemView) {
+                            val item = v.itemData
 
-                        if (item != null) {
-                            val title = item.title
-                            if (title != null) {
-                                CustomTooltip.showAbove(v, mGeneralTypeface, getDisplayMetrics(), title.toString(), false)
+                            if (item != null) {
+                                val title = item.title
+                                if (title != null) {
+                                    CustomTooltip.showAbove(v, mGeneralTypeface, getDisplayMetrics(), title.toString(), false)
+                                }
                             }
                         }
 
@@ -1064,7 +1077,7 @@ open class DeskClock : BaseActivity(), FabContainer {
         // Indicate in the menu which tab is currently active to force the Material indicator to redraw
         // when the tabs visibility has been changed
         mBinding.deskClockBottomMenu.post {
-            if (mBinding.deskClockBottomMenu.visibility == View.GONE) {
+            if (isFinishing || isDestroyed || mBinding.deskClockBottomMenu.visibility == View.GONE) {
                 return@post
             }
 

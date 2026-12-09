@@ -230,9 +230,11 @@ class AboutFragment : BaseSettingsScreenFragment(),
                     val fileFormat = SimpleDateFormat("yyyy_MM_dd_HH-mm-ss", Locale.US)
                     val currentDateAndTime = fileFormat.format(Date())
 
+                    val appTitleRes = Utils.getStringResByBuildType(
+                        R.string.app_label, R.string.app_label_debug, R.string.app_label_nightly)
                     val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE)
-                        .putExtra(Intent.EXTRA_TITLE, getString(R.string.app_label_debug)
+                        .putExtra(Intent.EXTRA_TITLE, getString(appTitleRes)
                             .replace(" ", "_") + "_log_" + currentDateAndTime)
                         .setType("application/zip")
 

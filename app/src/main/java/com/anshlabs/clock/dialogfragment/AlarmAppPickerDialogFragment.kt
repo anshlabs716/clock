@@ -96,14 +96,14 @@ class AlarmAppPickerDialogFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val generalTypeface = ThemeUtils.loadFont(
             SettingsDAO.getGeneralFont(getDefaultSharedPreferences(requireContext()))
-        )
+        ) ?: Typeface.DEFAULT
         val locale = Utils.getLocaleFromContext(requireContext())
 
         mBinding = AlarmAppPickerDialogBinding.inflate(layoutInflater)
 
         mBinding!!.appPickerRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
-        mAdapter = AppListAdapter(generalTypeface!!, locale) { appItem: AppItem ->
+        mAdapter = AppListAdapter(generalTypeface, locale) { appItem: AppItem ->
             val result = Bundle()
             result.putString(RESULT_APP_NAME, appItem.appName)
             result.putString(RESULT_PACKAGE_NAME, appItem.packageName)
@@ -124,7 +124,7 @@ class AlarmAppPickerDialogFragment : DialogFragment() {
             }
         })
 
-        loadInstalledApps(generalTypeface!!, savedInstanceState, locale)
+        loadInstalledApps(generalTypeface, savedInstanceState, locale)
 
         return CustomDialog.create(
             requireContext(),
@@ -305,7 +305,11 @@ class AlarmAppPickerDialogFragment : DialogFragment() {
                 mBinding!!.searchView.clearFocus()
             }
         } else {
-            mBinding!!.searchView.post { mBinding!!.searchView.clearFocus() }
+            mBinding!!.searchView.post {
+                if (mBinding != null && isAdded) {
+                    mBinding!!.searchView.clearFocus()
+                }
+            }
         }
     }
 

@@ -237,7 +237,7 @@ class ClockFragment : DeskClockFragment(CLOCKS) {
 
         if (getView() != null) {
             getView()!!.post {
-                if (!isAdded) {
+                if (!isAdded || mBinding == null) {
                     return@post
                 }
 
@@ -410,7 +410,7 @@ class ClockFragment : DeskClockFragment(CLOCKS) {
      */
     private fun getDigitalClockTypeface(): Typeface {
         if (mDigitalClockTypeface == null) {
-            mDigitalClockTypeface = ThemeUtils.loadFont(mDigitalClockFontPath)
+            mDigitalClockTypeface = ThemeUtils.loadFont(mDigitalClockFontPath) ?: Typeface.DEFAULT
         }
         return mDigitalClockTypeface!!
     }

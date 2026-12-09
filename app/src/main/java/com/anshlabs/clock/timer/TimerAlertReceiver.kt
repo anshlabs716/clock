@@ -73,7 +73,11 @@ class TimerAlertReceiver : BroadcastReceiver() {
             TimerService.ACTION_TIMER_EXPIRED -> {
                 val serviceIntent = Intent(intent)
                 serviceIntent.setClass(context, TimerService::class.java)
-                ContextCompat.startForegroundService(context, serviceIntent)
+                try {
+                    ContextCompat.startForegroundService(context, serviceIntent)
+                } catch (_: RuntimeException) {
+                    dataModel.expireTimer(null, timer)
+                }
             }
         }
     }

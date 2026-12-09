@@ -117,7 +117,7 @@ class TimerEditBottomSheetFragment : BottomSheetDialogFragment() {
 
         mDataModel = DataModel.getDataModel()
         mPrefs = getDefaultSharedPreferences(requireContext())
-        mGeneralTypeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(mPrefs))!!
+        mGeneralTypeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(mPrefs)) ?: Typeface.DEFAULT
         mTimerBoldTypeface = ThemeUtils.boldTypeface(SettingsDAO.getTimerDurationFont(mPrefs))
         mDisplayMetrics = resources.displayMetrics
         mIsVibrationEnabled = SettingsDAO.isVibrationsEnabled(mPrefs)
@@ -661,7 +661,7 @@ class TimerEditBottomSheetFragment : BottomSheetDialogFragment() {
                 mTimerAutoSilence,
                 mVolumeCrescendoDuration,
                 mVibrate,
-                mVibrationPattern!!,
+                mVibrationPattern ?: SettingsDAO.getTimerVibrationPattern(mPrefs),
                 mFlashOn,
                 mTurnOffMedia,
                 mDeleteAfterUse
@@ -785,7 +785,7 @@ class TimerEditBottomSheetFragment : BottomSheetDialogFragment() {
                 mTimerAutoSilence,
                 mVolumeCrescendoDuration,
                 mVibrate,
-                mVibrationPattern!!,
+                mVibrationPattern ?: SettingsDAO.getTimerVibrationPattern(mPrefs),
                 mFlashOn,
                 mTurnOffMedia,
                 mDeleteAfterUse

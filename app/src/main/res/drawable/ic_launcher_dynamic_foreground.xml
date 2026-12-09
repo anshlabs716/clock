@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <rotate
+            android:drawable="@drawable/ic_launcher_hour_hand"
+            android:fromDegrees="0"
+            android:toDegrees="5000"
+            android:pivotX="50%"
+            android:pivotY="50%" />
+    </item>
+    <item>
+        <rotate
+            android:drawable="@drawable/ic_launcher_minute_hand"
+            android:fromDegrees="0"
+            android:toDegrees="60000"
+            android:pivotX="50%"
+            android:pivotY="50%" />
+    </item>
+    <item>
+        <rotate
+            android:drawable="@drawable/ic_launcher_second_hand"
+            android:fromDegrees="0"
+            android:toDegrees="6000"
+            android:pivotX="50%"
+            android:pivotY="50%" />
+    </item>
+    <item android:drawable="@drawable/ic_launcher_center_dot" />
+</layer-list>

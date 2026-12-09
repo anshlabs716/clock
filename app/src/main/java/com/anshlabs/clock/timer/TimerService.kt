@@ -10,6 +10,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.ServiceInfo
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -24,6 +25,9 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+
 import com.anshlabs.clock.DeskClockApplication.Companion.getDefaultSharedPreferences
 import com.anshlabs.clock.R
 import com.anshlabs.clock.data.DataModel
@@ -32,6 +36,7 @@ import com.anshlabs.clock.data.SettingsDAO
 import com.anshlabs.clock.events.Events
 import com.anshlabs.clock.utils.DeviceUtils
 import com.anshlabs.clock.utils.LogUtils
+import com.anshlabs.clock.utils.NotificationUtils
 import com.anshlabs.clock.utils.SdkUtils
 
 import java.util.Arrays
@@ -269,7 +274,7 @@ class TimerService : Service() {
             val expiredTimers = dataModel.getExpiredTimers()
 
             if (expiredTimers.isEmpty()) {
-                stopSelf()
+                ensureForegroundThenStop()
             } else {
                 val currentActiveTimer = expiredTimers[expiredTimers.size - 1]
 
@@ -285,6 +290,26 @@ class TimerService : Service() {
         }
 
         return Service.START_NOT_STICKY
+    }
+
+    private fun ensureForegroundThenStop() {
+        if (SdkUtils.isAtLeastAndroid8()) {
+            NotificationUtils.createChannel(this, NotificationUtils.FOREGROUND_SERVICE_CHANNEL_ID)
+            val notification = NotificationCompat.Builder(this, NotificationUtils.FOREGROUND_SERVICE_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_tab_timer_static)
+                .setContentTitle(getString(R.string.timer_notification_label))
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setCategory(NotificationCompat.CATEGORY_SERVICE)
+                .build()
+            val foregroundServiceType = if (SdkUtils.isAtLeastAndroid14()) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+            } else {
+                0
+            }
+            ServiceCompat.startForeground(this, Int.MAX_VALUE - 3, notification, foregroundServiceType)
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        }
+        stopSelf()
     }
 
     override fun onDestroy() {
@@ -342,9 +367,10 @@ class TimerService : Service() {
     }
 
     private fun getBackCameraId() {
+        val cameraManager = mCameraManager ?: return
         try {
-            for (id in mCameraManager!!.getCameraIdList()) {
-                val characteristics = mCameraManager!!.getCameraCharacteristics(id)
+            for (id in cameraManager.getCameraIdList()) {
+                val characteristics = cameraManager.getCameraCharacteristics(id)
                 val lensFacing = characteristics.get(CameraCharacteristics.LENS_FACING)
                 // Check if it is the rear camera
                 if (lensFacing != null && lensFacing == CameraCharacteristics.LENS_FACING_BACK) {
@@ -362,9 +388,10 @@ class TimerService : Service() {
     }
 
     private fun toggleFlash(state: Boolean) {
+        val cameraManager = mCameraManager ?: return
         try {
             if (DeviceUtils.hasBackFlash(this) && mCameraId != null) {
-                mCameraManager!!.setTorchMode(mCameraId!!, state)
+                cameraManager.setTorchMode(mCameraId!!, state)
             }
         } catch (e: CameraAccessException) {
             LogUtils.e("TimerService.toggleFlash - Failed to access the flash unit", e)

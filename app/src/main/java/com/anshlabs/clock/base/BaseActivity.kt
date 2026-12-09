@@ -381,10 +381,7 @@ open class BaseActivity : AppCompatActivity() {
      */
     protected fun getGeneralTypeface(): Typeface {
         if (mGeneralTypeface == null) {
-            mGeneralTypeface = ThemeUtils.loadFont(mGeneralFontPath)
-            if (mGeneralTypeface == null) {
-                mGeneralTypeface = Typeface.create("sans-serif", Typeface.BOLD)
-            }
+            mGeneralTypeface = ThemeUtils.loadFont(mGeneralFontPath) ?: Typeface.DEFAULT
         }
         return mGeneralTypeface!!
     }

@@ -27,6 +27,7 @@ import com.anshlabs.clock.R
 import com.anshlabs.clock.settings.PreferencesDefaultValues
 import com.anshlabs.clock.settings.PreferencesKeys
 import com.anshlabs.clock.timer.TimerService
+import com.anshlabs.clock.utils.LogUtils
 import com.anshlabs.clock.utils.Utils
 
 import java.util.ArrayList
@@ -399,7 +400,11 @@ class DataModel private constructor() {
         if (timer.getRemainingTime() <= 0) {
             val context = DeskClockApplication.getAppContext()
             val intent = TimerService.createTimerExpiredIntent(context, started)
-            ContextCompat.startForegroundService(context, intent)
+            try {
+                ContextCompat.startForegroundService(context, intent)
+            } catch (e: RuntimeException) {
+                LogUtils.e("Failed to start TimerService in startTimer", e)
+            }
         }
     }
 
@@ -415,7 +420,7 @@ class DataModel private constructor() {
      * @param service used to start foreground notifications for expired timers
      * @param timer   the timer to be expired
      */
-    fun expireTimer(service: Service, timer: Timer) {
+    fun expireTimer(service: Service?, timer: Timer) {
         Utils.enforceMainLooper()
         mTimerModel!!.expireTimer(service, timer)
     }
@@ -470,7 +475,12 @@ class DataModel private constructor() {
             val context = DeskClockApplication.getAppContext()
             val intent = TimerService.createTimerExpiredIntent(context, updatedTimer)
 
-            ContextCompat.startForegroundService(context, intent)
+            try {
+                ContextCompat.startForegroundService(context, intent)
+            } catch (e: RuntimeException) {
+                LogUtils.e("Failed to start TimerService in removeCustomTimeFromTimer", e)
+                mTimerModel!!.updateTimer(updatedTimer)
+            }
         } else {
             mTimerModel!!.updateTimer(updatedTimer)
         }

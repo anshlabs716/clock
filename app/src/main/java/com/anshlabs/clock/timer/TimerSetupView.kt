@@ -82,7 +82,7 @@ class TimerSetupView(context: Context, attrs: AttributeSet?) : LinearLayout(cont
     init {
         val prefs: SharedPreferences = getDefaultSharedPreferences(getContext())
         mDisplayMetrics = resources.displayMetrics
-        mGeneralTypeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(prefs))!!
+        mGeneralTypeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(prefs)) ?: Typeface.DEFAULT
         mIsCardBackgroundDisplayed = SettingsDAO.isCardBackgroundDisplayed(prefs)
         mIsCardBorderDisplayed = SettingsDAO.isCardBorderDisplayed(prefs)
         mIsVibrationsEnabled = SettingsDAO.isVibrationsEnabled(prefs)

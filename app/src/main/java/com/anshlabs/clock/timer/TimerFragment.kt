@@ -319,7 +319,7 @@ class TimerFragment : DeskClockFragment(TIMERS), RunnableFragment {
 
         if (getView() != null) {
             getView()!!.post {
-                if (!isAdded) {
+                if (!isAdded || mBinding == null) {
                     return@post
                 }
 
@@ -833,6 +833,9 @@ class TimerFragment : DeskClockFragment(TIMERS), RunnableFragment {
 
         if (mBinding!!.timerVolumeBanner.volumeWarningBanner.visibility != targetVisibility) {
             mBinding!!.timerRecyclerView.post {
+                if (!isAdded || mBinding == null) {
+                    return@post
+                }
                 TransitionManager.beginDelayedTransition(mBinding!!.timerContentView)
                 mBinding!!.timerVolumeBanner.volumeWarningBanner.visibility = targetVisibility
             }

@@ -172,11 +172,11 @@ abstract class DeskClockFragment(tab: Tab) : Fragment(), FabContainer, FabContro
     }
 
     protected fun getGeneralTypeface(): Typeface {
-        return mGeneralTypeface!!
+        return mGeneralTypeface ?: Typeface.DEFAULT
     }
 
     protected fun getGeneralBoldTypeface(): Typeface {
-        return mGeneralBoldTypeface!!
+        return mGeneralBoldTypeface ?: ThemeUtils.boldTypeface(null)
     }
 
     protected fun isTablet(): Boolean {
@@ -205,8 +205,8 @@ abstract class DeskClockFragment(tab: Tab) : Fragment(), FabContainer, FabContro
 
     protected open fun getFontsConfig(): UiConfig.Fonts {
         return UiConfig.Fonts(
-            mGeneralTypeface!!,
-            mGeneralBoldTypeface!!,
+            getGeneralTypeface(),
+            getGeneralBoldTypeface(),
             null,
             null,
             null,

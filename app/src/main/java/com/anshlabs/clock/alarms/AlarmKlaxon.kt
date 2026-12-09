@@ -98,17 +98,19 @@ class AlarmKlaxon private constructor() {
 
                 if (instance.mPreviousAlarmVolume != -1) {
                     val audioManager = appContext.getSystemService(AudioManager::class.java)
-                    val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
-                    // Restore the original alarm volume only if it was changed
-                    if (currentVolume != instance.mPreviousAlarmVolume) {
-                        audioManager.setStreamVolume(AudioManager.STREAM_ALARM, instance.mPreviousAlarmVolume, 0)
+                    if (audioManager != null) {
+                        val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+                        // Restore the original alarm volume only if it was changed
+                        if (currentVolume != instance.mPreviousAlarmVolume) {
+                            audioManager.setStreamVolume(AudioManager.STREAM_ALARM, instance.mPreviousAlarmVolume, 0)
+                        }
                     }
 
                     instance.mPreviousAlarmVolume = -1
                 }
 
                 val vibrator = appContext.getSystemService(Vibrator::class.java)
-                vibrator.cancel()
+                vibrator?.cancel()
             }
         }
 
@@ -133,14 +135,15 @@ class AlarmKlaxon private constructor() {
 
                     if (config.isPerAlarmVolume) {
                         val audioManager = appContext.getSystemService(AudioManager::class.java)
+                        if (audioManager != null) {
+                            if (instance.mPreviousAlarmVolume == -1) {
+                                instance.mPreviousAlarmVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+                            }
 
-                        if (instance.mPreviousAlarmVolume == -1) {
-                            instance.mPreviousAlarmVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
-                        }
-
-                        val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
-                        if (currentVolume != alarmInstance.mAlarmVolume) {
-                            audioManager.setStreamVolume(AudioManager.STREAM_ALARM, alarmInstance.mAlarmVolume, 0)
+                            val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+                            if (currentVolume != alarmInstance.mAlarmVolume) {
+                                audioManager.setStreamVolume(AudioManager.STREAM_ALARM, alarmInstance.mAlarmVolume, 0)
+                            }
                         }
                     }
 
@@ -166,10 +169,10 @@ class AlarmKlaxon private constructor() {
                     val vibrator = appContext.getSystemService(Vibrator::class.java)
 
                     val patternKey = if (config.isPerAlarmVibrationPattern)
-                        alarmInstance.mVibrationPattern
+                        alarmInstance.mVibrationPattern ?: config.globalVibrationPattern
                     else
                         config.globalVibrationPattern
-                    val pattern = Utils.getVibrationPatternForKey(patternKey!!)
+                    val pattern = Utils.getVibrationPatternForKey(patternKey)
 
                     Utils.executeVibrations(vibrator, pattern, 0)
                 }

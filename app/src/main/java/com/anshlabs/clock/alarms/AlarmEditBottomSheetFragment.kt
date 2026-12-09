@@ -257,8 +257,8 @@ class AlarmEditBottomSheetFragment : BottomSheetDialogFragment() {
         mPrefs = getDefaultSharedPreferences(requireContext())
         mIsVibrationEnabled = SettingsDAO.isVibrationsEnabled(mPrefs)
         mIsFadeTransition = SettingsDAO.isFadeTransitionsEnabled(mPrefs)
-        mGeneralTypeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(mPrefs))!!
-        mAlarmFont = ThemeUtils.loadFont(SettingsDAO.getAlarmFont(mPrefs))!!
+        mGeneralTypeface = ThemeUtils.loadFont(SettingsDAO.getGeneralFont(mPrefs)) ?: Typeface.DEFAULT
+        mAlarmFont = ThemeUtils.loadFont(SettingsDAO.getAlarmFont(mPrefs)) ?: Typeface.DEFAULT
         mAlarmBoldTypeface = ThemeUtils.boldTypeface(SettingsDAO.getAlarmFont(mPrefs))
 
         mAccentStyle = ThemeUtils.getAccentStyle(requireContext(),
@@ -431,7 +431,7 @@ class AlarmEditBottomSheetFragment : BottomSheetDialogFragment() {
             showPauseAlarmNoteDialog()
         } else if (mShowDeleteAlarmAfterUseNoteDialog && (mActiveDialog == null || !mActiveDialog!!.isShowing)) {
             showDeleteAlarmAfterUseNoteDialog()
-        } else if (mShowAutoSilenceNoteDialog && (mActiveDialog == null || !mActiveDialog!!.isShowing)) {
+        } else if (mShowAutoSilenceNoteDialog && mAutoSilenceDuration != null && (mActiveDialog == null || !mActiveDialog!!.isShowing)) {
             showAutoSilenceNoteDialog(mAutoSilenceDuration!!)
         } else if (mShowSnoozeNoteDialog && (mActiveDialog == null || !mActiveDialog!!.isShowing)) {
             showSnoozeNoteDialog()

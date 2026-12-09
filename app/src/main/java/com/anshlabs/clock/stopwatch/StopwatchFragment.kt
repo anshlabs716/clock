@@ -205,7 +205,7 @@ class StopwatchFragment : DeskClockFragment(STOPWATCH), RunnableFragment {
 
         if (getView() != null) {
             getView()!!.post {
-                if (!isAdded) {
+                if (!isAdded || mBinding == null) {
                     return@post
                 }
 
@@ -442,7 +442,7 @@ class StopwatchFragment : DeskClockFragment(STOPWATCH), RunnableFragment {
      */
     private fun getStopwatchTypeface(): Typeface {
         if (mStopwatchTypeface == null) {
-            mStopwatchTypeface = ThemeUtils.loadFont(mStopwatchFontPath)
+            mStopwatchTypeface = ThemeUtils.loadFont(mStopwatchFontPath) ?: Typeface.DEFAULT
         }
         return mStopwatchTypeface!!
     }

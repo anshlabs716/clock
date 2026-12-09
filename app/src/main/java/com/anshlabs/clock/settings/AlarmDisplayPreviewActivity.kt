@@ -977,7 +977,7 @@ class AlarmDisplayPreviewActivity : BaseActivity(), View.OnClickListener, View.O
      */
     protected fun getAlarmTypeface(): Typeface {
         if (mAlarmTypeface == null) {
-            mAlarmTypeface = ThemeUtils.loadFont(mAlarmFontPath)
+            mAlarmTypeface = ThemeUtils.loadFont(mAlarmFontPath) ?: Typeface.DEFAULT
         }
 
         return mAlarmTypeface!!

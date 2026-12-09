@@ -238,7 +238,10 @@ class PermissionsManagementActivity : CollapsingToolbarBaseActivity() {
                 { d, w ->
                     getPrefs().edit().putBoolean(KEY_ENABLE_FOREGROUND_SERVICE, true).apply()
                     mEnableForegroundServicePref!!.isChecked = true
-                    ContextCompat.startForegroundService(requireContext(), Intent(requireContext(), KeepAliveService::class.java))
+                    try {
+                        ContextCompat.startForegroundService(requireContext(), Intent(requireContext(), KeepAliveService::class.java))
+                    } catch (_: RuntimeException) {
+                    }
                 },
                 getString(android.R.string.cancel),
                 null,
@@ -423,7 +426,14 @@ class PermissionsManagementActivity : CollapsingToolbarBaseActivity() {
                 getString(R.string.revoke_permission_dialog_message),
                 null,
                 getString(android.R.string.ok),
-                { d, w -> startActivity(intent) },
+                { d, w ->
+                    if (intent != null) {
+                        try {
+                            startActivity(intent)
+                        } catch (_: ActivityNotFoundException) {
+                        }
+                    }
+                },
                 getString(android.R.string.cancel),
                 null,
                 null,

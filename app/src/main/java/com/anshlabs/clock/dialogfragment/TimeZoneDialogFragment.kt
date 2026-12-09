@@ -298,7 +298,7 @@ class TimeZoneDialogFragment : DialogFragment() {
                 mBinding!!.searchView.requestFocus()
 
                 mBinding!!.searchView.postDelayed({
-                    if (dialog != null) {
+                    if (dialog != null && mBinding != null && isAdded) {
                         Utils.showKeyboard(dialog!!.window, mBinding!!.searchView)
                     }
                 }, Utils.UI_SETTLE_SHORT_DELAY_MS)
@@ -306,7 +306,11 @@ class TimeZoneDialogFragment : DialogFragment() {
                 mBinding!!.searchView.clearFocus()
             }
         } else {
-            mBinding!!.searchView.post { mBinding!!.searchView.clearFocus() }
+            mBinding!!.searchView.post {
+                if (mBinding != null && isAdded) {
+                    mBinding!!.searchView.clearFocus()
+                }
+            }
         }
     }
 

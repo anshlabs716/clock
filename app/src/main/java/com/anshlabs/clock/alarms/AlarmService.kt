@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.content.pm.ServiceInfo
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -25,6 +26,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Vibrator
 
+import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 
 import com.anshlabs.clock.DeskClockApplication
@@ -43,6 +45,7 @@ import com.anshlabs.clock.settings.PreferencesKeys.KEY_AUTO_ROUTING_TO_EXTERNAL_
 import com.anshlabs.clock.utils.AlarmUtils
 import com.anshlabs.clock.utils.DeviceUtils
 import com.anshlabs.clock.utils.LogUtils
+import com.anshlabs.clock.utils.NotificationUtils
 import com.anshlabs.clock.utils.PermissionUtils
 import com.anshlabs.clock.utils.SdkUtils
 import com.anshlabs.clock.utils.Utils
@@ -148,9 +151,12 @@ class AlarmService : Service() {
                         AlarmStateManager.deleteInstanceAndUpdateParent(context, mPrefs!!, mCurrentAlarm!!, true)
                         Events.sendAlarmEvent(R.string.action_dismiss, R.string.label_intent)
 
-                        val alarm = Alarm.getAlarm(context.contentResolver, mCurrentAlarm!!.mAlarmId!!)
-                        if (alarm != null) {
-                            AlarmUtils.launchTask(context, alarm)
+                        val alarmId = mCurrentAlarm?.mAlarmId
+                        if (alarmId != null) {
+                            val alarm = Alarm.getAlarm(context.contentResolver, alarmId)
+                            if (alarm != null) {
+                                AlarmUtils.launchTask(context, alarm)
+                            }
                         }
                     }
 
@@ -341,6 +347,9 @@ class AlarmService : Service() {
         LogUtils.v("AlarmService.onStartCommand() with %s", intent)
 
         if (intent == null) {
+            if (mCurrentAlarm == null) {
+                ensureForegroundThenStop()
+            }
             return Service.START_NOT_STICKY
         }
 
@@ -351,7 +360,7 @@ class AlarmService : Service() {
             LogUtils.e("AlarmService started with missing data URI or action")
             if (mCurrentAlarm == null) {
                 AlarmAlertWakeLock.releaseCpuLock()
-                stopSelf()
+                ensureForegroundThenStop()
             }
             return Service.START_NOT_STICKY
         }
@@ -368,7 +377,7 @@ class AlarmService : Service() {
 
                         if (mCurrentAlarm == null) {
                             AlarmAlertWakeLock.releaseCpuLock()
-                            stopSelf()
+                            ensureForegroundThenStop()
                         }
                         return@run
                     }
@@ -479,6 +488,26 @@ class AlarmService : Service() {
         super.onDestroy()
     }
 
+    private fun ensureForegroundThenStop() {
+        if (SdkUtils.isAtLeastAndroid8()) {
+            NotificationUtils.createChannel(this, NotificationUtils.FOREGROUND_SERVICE_CHANNEL_ID)
+            val notification = NotificationCompat.Builder(this, NotificationUtils.FOREGROUND_SERVICE_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_tab_alarm_static)
+                .setContentTitle(getString(R.string.default_label))
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setCategory(NotificationCompat.CATEGORY_SERVICE)
+                .build()
+            val foregroundServiceType = if (SdkUtils.isAtLeastAndroid14()) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+            } else {
+                0
+            }
+            ServiceCompat.startForeground(this, Int.MAX_VALUE - 4, notification, foregroundServiceType)
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        }
+        stopSelf()
+    }
+
     /**
      * @return `true` if the given instance is not the alarm ringing now; `false` otherwise.
      * Used by the delayed cover screen launch. Main thread only.
@@ -509,6 +538,15 @@ class AlarmService : Service() {
         AlarmActivity.onInstanceFired(instance.mId)
 
         disableDNDIfNeeded(this, instance)
+
+        val alarmExists = instance.mAlarmId?.let { Alarm.getAlarm(contentResolver, it) } != null
+        if (!alarmExists) {
+            LogUtils.e("AlarmService.startAlarm: parent alarm missing for instance %d", instance.mId)
+            mCurrentAlarm = null
+            ensureForegroundThenStop()
+            AlarmAlertWakeLock.releaseCpuLock()
+            return
+        }
 
         AlarmNotifications.showAlarmNotification(
             this, mCurrentAlarm!!, SettingsDAO.getLanguageCode(mPrefs!!), SettingsDAO.getGlobalIntentId(mPrefs!!))
@@ -796,9 +834,12 @@ class AlarmService : Service() {
 
                 sendBroadcast(dismissIntent)
 
-                val alarm = Alarm.getAlarm(contentResolver, mCurrentAlarm!!.mAlarmId!!)
-                if (alarm != null) {
-                    AlarmUtils.launchTask(this, alarm)
+                val alarmId = mCurrentAlarm?.mAlarmId
+                if (alarmId != null) {
+                    val alarm = Alarm.getAlarm(contentResolver, alarmId)
+                    if (alarm != null) {
+                        AlarmUtils.launchTask(this, alarm)
+                    }
                 }
             }
 
@@ -927,7 +968,8 @@ class AlarmService : Service() {
                 return
             }
 
-            val alarm = Alarm.getAlarm(context.contentResolver, instance.mAlarmId!!)
+            val alarmId = instance.mAlarmId ?: return
+            val alarm = Alarm.getAlarm(context.contentResolver, alarmId)
 
             if (alarm != null && alarm.disableDND) {
                 if (PermissionUtils.isDNDPermissionEnabled(context)) {

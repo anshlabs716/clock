@@ -3,17 +3,14 @@ plugins {
 }
 
 android {
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.anshlabs.clock"
         minSdk = 23
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 4
         versionName = '1.0.3'
-        ndk {
-            abiFilters = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
-        }
     }
 
     def keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -23,6 +20,12 @@ android {
     }
 
     signingConfigs {
+        debugConfig {
+            storeFile = file("${rootDir}/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         release {
             if (keystorePropertiesFile.exists()) {
                 storeFile = file("$rootDir/keystore.jks")
@@ -36,10 +39,7 @@ android {
     }
 
     def commitNumber = 0
-
-    def buildCommit = providers.exec {
-        commandLine('git', 'rev-parse', '--short=7', 'HEAD')
-    }.standardOutput.asText.get().trim()
+    def buildCommit = "local"
 
     buildTypes {
         release {
@@ -59,10 +59,10 @@ android {
         }
 
         debug {
-            manifestPlaceholders = [appName: "@string/app_label_debug"]
-            versionNameSuffix = "-debug"
+            signingConfig = signingConfigs.debugConfig
+            manifestPlaceholders = [appName: "@string/app_label"]
             applicationIdSuffix = ".debug"
-            buildConfigField "boolean", "IS_DEBUG_BUILD", "true"
+            buildConfigField "boolean", "IS_DEBUG_BUILD", "false"
             buildConfigField "boolean", "IS_NIGHTLY_BUILD", "false"
             buildConfigField "String", "COMMIT_NUMBER", "\"\""
         }
@@ -72,30 +72,10 @@ android {
             manifestPlaceholders = [appName: "@string/app_label_nightly"]
             versionNameSuffix = "-nightly-${commitNumber}-${buildCommit}"
             applicationIdSuffix = ".nightly"
-            signingConfig = signingConfigs.debug
+            signingConfig = signingConfigs.debugConfig
             buildConfigField "boolean", "IS_DEBUG_BUILD", "false"
             buildConfigField "boolean", "IS_NIGHTLY_BUILD", "true"
             buildConfigField "String", "COMMIT_NUMBER", "\"${commitNumber}\""
-        }
-    }
-
-    androidComponents {
-        onVariants(selector().all()) { variant ->
-            def versionName = android.defaultConfig.versionName
-            def buildTypeConfig = android.buildTypes.findByName(variant.buildType)
-            def versionNameSuffix = buildTypeConfig != null ? buildTypeConfig.versionNameSuffix : null
-            def outputFileName
-
-            if (variant.buildType == "nightly") {
-                outputFileName = "Clock_${versionName}-nightly-${commitNumber}-${buildCommit}.apk"
-            } else {
-                def suffix = versionNameSuffix ?: (keystorePropertiesFile.exists() ? "-release" : "-unsigned")
-                outputFileName = "Clock_${versionName}${suffix}.apk"
-            }
-
-            variant.outputs.forEach { output ->
-                output.outputFileName.set(outputFileName)
-            }
         }
     }
 
@@ -124,13 +104,17 @@ android {
         includeInBundle = false
     }
 
-    ndkVersion = '30.0.16248370'
-
     namespace = 'com.anshlabs.clock'
+
+    sourceSets {
+        debug {
+            res.setSrcDirs([])
+        }
+    }
 }
 
 dependencies {
-    implementation 'androidx.core:core:1.19.1'
+    implementation 'androidx.core:core:1.17.0'
     implementation 'androidx.documentfile:documentfile:1.1.0'
     implementation 'androidx.media3:media3-exoplayer:1.11.1'
     implementation 'androidx.media3:media3-common:1.11.1'

@@ -495,7 +495,7 @@ object ThemeUtils {
      * @param displayMetrics the display metrics containing screen size and density
      */
     @JvmStatic
-    fun applyToolbarTooltips(toolbar: Toolbar, typeface: Typeface, displayMetrics: DisplayMetrics) {
+    fun applyToolbarTooltips(toolbar: Toolbar, typeface: Typeface?, displayMetrics: DisplayMetrics) {
         for (i in 0 until toolbar.childCount) {
             val child = toolbar.getChildAt(i)
 
@@ -508,11 +508,13 @@ object ThemeUtils {
 
                     // Install the tooltip custom
                     itemView.setOnLongClickListener { v ->
-                        @SuppressLint("RestrictedApi")
-                        val item = (v as ActionMenuItemView).itemData
-                        val title = item.title
-                        if (title != null) {
-                            CustomTooltip.showBelow(v, typeface, displayMetrics, title.toString())
+                        if (v is ActionMenuItemView) {
+                            @SuppressLint("RestrictedApi")
+                            val item = v.itemData
+                            val title = item?.title
+                            if (title != null) {
+                                CustomTooltip.showBelow(v, typeface, displayMetrics, title.toString())
+                            }
                         }
                         true
                     }

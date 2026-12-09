@@ -1353,7 +1353,7 @@ class AlarmActivity : BaseActivity(), View.OnClickListener, View.OnTouchListener
      */
     protected fun getAlarmTypeface(): Typeface {
         if (mAlarmTypeface == null) {
-            mAlarmTypeface = ThemeUtils.loadFont(mAlarmFontPath)
+            mAlarmTypeface = ThemeUtils.loadFont(mAlarmFontPath) ?: Typeface.DEFAULT
         }
         return mAlarmTypeface!!
     }

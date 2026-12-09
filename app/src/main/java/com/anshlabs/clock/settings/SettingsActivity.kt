@@ -533,7 +533,10 @@ class SettingsActivity : CollapsingToolbarBaseActivity() {
 
             // Required to start/stop the foreground notification
             if (SettingsDAO.isForegroundServiceEnabled(getPrefs())) {
-                ContextCompat.startForegroundService(context, Intent(context, KeepAliveService::class.java))
+                try {
+                    ContextCompat.startForegroundService(context, Intent(context, KeepAliveService::class.java))
+                } catch (_: RuntimeException) {
+                }
             } else {
                 Utils.stopService(context, KeepAliveService::class.java)
             }
